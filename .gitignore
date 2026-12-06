@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.local
+.DS_Store
+*.log
+
+# Legacy / unrelated local directories
+/family100/
+/support.html
+/images/
+/apk/
