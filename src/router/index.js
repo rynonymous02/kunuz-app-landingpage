@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '@/views/HomeView.vue'
 import AboutView from '@/views/AboutView.vue'
 import SupportView from '@/views/SupportView.vue'
+import PrivacyPolicyView from '@/views/PrivacyPolicyView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -23,6 +24,12 @@ const router = createRouter({
       name: 'support',
       component: SupportView,
       meta: { title: 'Dukung Kami — Kunuz App' }
+    },
+    {
+      path: '/kebijakan-privasi',
+      name: 'privacy',
+      component: PrivacyPolicyView,
+      meta: { title: 'Kebijakan Privasi — Kunuz App' }
     },
     {
       path: '/:pathMatch(.*)*',

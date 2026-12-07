@@ -42,6 +42,7 @@ onUnmounted(() => {
         <RouterLink to="/" class="nav-link" exact-active-class="is-active">Beranda</RouterLink>
         <RouterLink to="/tentang" class="nav-link" active-class="is-active">Tentang</RouterLink>
         <RouterLink to="/dukungan" class="nav-link" active-class="is-active">Dukungan</RouterLink>
+        <RouterLink to="/kebijakan-privasi" class="nav-link" active-class="is-active">Privasi</RouterLink>
       </nav>
 
       <div class="nav-actions">
@@ -77,6 +78,9 @@ onUnmounted(() => {
         </RouterLink>
         <RouterLink to="/dukungan" class="mobile-link" active-class="is-active" @click="closeMenu">
           Dukungan
+        </RouterLink>
+        <RouterLink to="/kebijakan-privasi" class="mobile-link" active-class="is-active" @click="closeMenu">
+          Kebijakan Privasi
         </RouterLink>
         <RouterLink :to="{ path: '/', hash: '#download' }" class="btn btn-primary mobile-cta" @click="closeMenu">
           Download APK

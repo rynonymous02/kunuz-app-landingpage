@@ -32,6 +32,7 @@ import logoKunuz from '@/assets/images/logo-kunuz.png'
           <RouterLink :to="{ path: '/', hash: '#download' }">Download APK</RouterLink>
           <RouterLink to="/dukungan">Kontribusi GitHub</RouterLink>
           <RouterLink to="/dukungan">Donasi Pengembangan</RouterLink>
+          <RouterLink to="/kebijakan-privasi">Kebijakan Privasi</RouterLink>
         </div>
 
         <div class="footer-col">
