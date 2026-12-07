@@ -1,0 +1,58 @@
+[
+  {
+    "day": "Jum'at",
+    "location": "Masjid Al-huda\nEmbong Arab",
+    "time": "Ba'da Maghrib",
+    "book": "Kitab Al-Adzkar An-Nawawiah & Da'watu Tamah",
+    "coordinates": "-7.986113135951396,112.6284439411105"
+  },
+  {
+    "day": "Sabtu",
+    "location": "Masjid Roisyah,\nJodipan",
+    "time": "Ba'da Maghrib",
+    "book": "Kitab Irsyadul Ibad",
+    "coordinates": "-7.988055068552422,112.63900714418735"
+  },
+  {
+    "day": "Ahad",
+    "location": "Masjid Agung\nJami' Malang",
+    "time": "Ba'da Maghrib",
+    "book": "Kitab Mafahim Yajibu An Tushohah",
+    "coordinates": "-7.982493540662169,112.62998431330769"
+  },
+  {
+    "day": "Ahad",
+    "location": "Safari Masjid Wilayah\nSawojajar Mt. Al-Hasani",
+    "time": "Ba'da Isya",
+    "book": "Kitab Mafahim Yajibu An Tushohah",
+    "coordinates": "-7.9866,112.6450"
+  },
+  {
+    "day": "Senin",
+    "location": "Masjid Jamik\nBunutwetan - Pakis",
+    "time": "Ba'da Maghrib",
+    "book": "Kitab Nashoihul Ibad",
+    "coordinates": "-7.954655386084682,112.70572617255291"
+  },
+  {
+    "day": "Selasa",
+    "location": "Masjid Noor\nKidul Pasar",
+    "time": "Ba'da Maghrib",
+    "book": "Kitab Riyadhul Sholihin",
+    "coordinates": "-7.989348092618125,112.63190937296902"
+  },
+  {
+    "day": "Rabu",
+    "location": "Masjid Babussalam\nNongko Sewu",
+    "time": "Ba'da Maghrib",
+    "book": "Kitab Irsyadul Ibad",
+    "coordinates": "-8.047998774755749,112.76223728368652"
+  },
+  {
+    "day": "Kamis",
+    "location": "Ponpes Darrussaadah\nAl-Islamy",
+    "time": "Ba'da Ashar",
+    "book": "Kitab Irsyadul Ibad",
+    "coordinates": "-8.0207,112.8377"
+  }
+]
