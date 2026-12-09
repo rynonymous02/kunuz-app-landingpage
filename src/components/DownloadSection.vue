@@ -1,12 +1,15 @@
 <script setup>
 import logoKunuz from '@/assets/images/logo-kunuz.png'
+import PlayStoreBadge from '@/components/PlayStoreBadge.vue'
 import { useToast } from '@/composables/useToast'
 
 const { showToast } = useToast()
-const apkUrl = `${import.meta.env.BASE_URL}apk/app-release.apk`
+const closedTestWaUrl =
+  'https://wa.me/628883204563?text=' +
+  encodeURIComponent("Saya ingin ikut closed test play store Kunuzus Sa'adah, ini gmail saya ...")
 
 function onDownload() {
-  showToast('Mengunduh file Kunuz-App.apk...')
+  showToast('Membuka WhatsApp untuk pendaftaran Closed Test Play Store...')
 }
 </script>
 
@@ -18,27 +21,15 @@ function onDownload() {
           <div class="download-app-head">
             <img :src="logoKunuz" alt="Ikon Kunuz App" class="download-logo" />
             <div>
-              <span class="download-badge">Rilis Resmi Android</span>
-              <h2 class="download-title">Pasang Kunuz App Sekarang</h2>
+              <span class="download-badge">Google Play · Closed Test</span>
+              <h2 class="download-title">Ikut Closed Test Kunuz App</h2>
             </div>
           </div>
           <p class="download-desc">
-            Unduh paket instalasi Android (.apk) secara langsung, gratis, ringan, dan siap menemani aktivitas wirid serta pengajian harian Anda.
+            Daftarkan akun Gmail Anda melalui WhatsApp untuk mendapatkan akses awal Google Play Store Closed Test Kunuzus Sa'adah secara gratis dan tanpa iklan.
           </p>
           <div class="download-actions">
-            <a
-              :href="apkUrl"
-              download="Kunuz-App.apk"
-              class="btn btn-primary"
-              @click="onDownload"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Download APK (Android)</span>
-            </a>
+            <PlayStoreBadge :href="closedTestWaUrl" @click="onDownload" />
             <RouterLink to="/tentang" class="btn btn-glass">
               <span>Pelajari Tentang Kunuz</span>
             </RouterLink>
@@ -46,19 +37,19 @@ function onDownload() {
         </div>
 
         <div class="download-steps">
-          <h3>Cara Pemasangan Singkat</h3>
+          <h3>Cara Gabung Closed Test</h3>
           <ol class="step-list">
             <li>
               <span class="step-num">1</span>
-              <span>Tekan tombol <strong>Download APK</strong> untuk mengunduh berkas aplikasi.</span>
+              <span>Tekan tombol <strong>Download on Play Store (Closed Test)</strong> untuk terhubung ke WhatsApp.</span>
             </li>
             <li>
               <span class="step-num">2</span>
-              <span>Buka berkas <code>Kunuz-App.apk</code> dan izinkan pemasangan dari sumber tepercaya bila diminta.</span>
+              <span>Isi dan kirimkan alamat <strong>Gmail</strong> Anda pada pesan yang sudah disiapkan.</span>
             </li>
             <li>
               <span class="step-num">3</span>
-              <span>Aktifkan lokasi agar jadwal sholat otomatis menyesuaikan daerah Anda.</span>
+              <span>Setelah diundang, unduh aplikasi langsung melalui halaman Google Play Store.</span>
             </li>
           </ol>
         </div>

@@ -1,26 +1,29 @@
 <script setup>
-import bg01 from '@/assets/images/bg01.png'
+import heroBg from '@/assets/images/hero-bg.webp'
 import phoneAwal from '@/assets/images/phone-awal.jpeg'
+import PlayStoreBadge from '@/components/PlayStoreBadge.vue'
 import { useToast } from '@/composables/useToast'
 
 const { showToast } = useToast()
-const apkUrl = `${import.meta.env.BASE_URL}apk/app-release.apk`
+const closedTestWaUrl =
+  'https://wa.me/628883204563?text=' +
+  encodeURIComponent("Saya ingin ikut closed test play store Kunuzus Sa'adah, ini gmail saya ...")
 
 function handleDownloadClick() {
-  showToast('Mengunduh Kunuz App (APK)...')
+  showToast('Membuka WhatsApp untuk pendaftaran Closed Test Play Store...')
 }
 </script>
 
 <template>
   <section class="hero">
-    <div class="hero-bg" :style="{ backgroundImage: `url(${bg01})` }" aria-hidden="true"></div>
+    <div class="hero-bg" :style="{ backgroundImage: `url(${heroBg})` }" aria-hidden="true"></div>
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-orb hero-orb--green" aria-hidden="true"></div>
     <div class="hero-orb hero-orb--amber" aria-hidden="true"></div>
 
     <div class="container hero-inner">
       <div class="hero-content">
-        <div class="section-tag section-tag--dark hero-badge">
+        <div class="section-tag hero-badge">
           <span class="hero-badge-dot"></span>
           <span>Kitab Digital · Ponpes Darussa'adah</span>
         </div>
@@ -35,21 +38,9 @@ function handleDownloadClick() {
         </p>
 
         <div class="hero-btns">
-          <a
-            :href="apkUrl"
-            download="Kunuz-App.apk"
-            class="btn btn-primary"
-            @click="handleDownloadClick"
-          >
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Download APK</span>
-          </a>
+          <PlayStoreBadge :href="closedTestWaUrl" @click="handleDownloadClick" />
 
-          <a href="#features" class="btn btn-glass">
+          <a href="#features" class="btn btn-outline">
             <span>Lihat Fitur</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M12 5v14M5 12l7 7 7-7" />
@@ -64,8 +55,8 @@ function handleDownloadClick() {
           </div>
           <div class="hero-meta-divider"></div>
           <div class="hero-meta-item">
-            <strong>Android</strong>
-            <span>APK Siap Pasang</span>
+            <strong>Play Store</strong>
+            <span>Closed Test</span>
           </div>
           <div class="hero-meta-divider"></div>
           <div class="hero-meta-item">
@@ -100,8 +91,8 @@ function handleDownloadClick() {
   display: flex;
   align-items: center;
   padding: calc(var(--nav-height) + 48px) 0 72px;
-  background: var(--emerald-night);
-  color: var(--white);
+  background: var(--white);
+  color: var(--ink);
   overflow: hidden;
 }
 
@@ -110,16 +101,17 @@ function handleDownloadClick() {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.52;
-  transform: scale(1.04);
+  opacity: 0.2;
+  transform: scale(1.03);
+  filter: saturate(0.85);
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(110deg, rgba(7, 19, 12, 0.92) 0%, rgba(11, 36, 22, 0.72) 52%, rgba(7, 19, 12, 0.88) 100%),
-    linear-gradient(180deg, rgba(7, 19, 12, 0.4) 0%, transparent 35%, rgba(7, 19, 12, 0.96) 100%);
+    linear-gradient(108deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.8) 52%, rgba(255, 255, 255, 0.66) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, transparent 28%, rgba(247, 251, 248, 0.96) 100%);
 }
 
 .hero-orb {
@@ -134,7 +126,7 @@ function handleDownloadClick() {
   height: 460px;
   right: 4%;
   top: 12%;
-  background: rgba(46, 204, 113, 0.22);
+  background: rgba(46, 204, 113, 0.12);
 }
 
 .hero-orb--amber {
@@ -142,7 +134,7 @@ function handleDownloadClick() {
   height: 320px;
   left: -60px;
   bottom: 8%;
-  background: rgba(249, 168, 38, 0.14);
+  background: rgba(249, 168, 38, 0.08);
 }
 
 .hero-inner {
@@ -170,19 +162,19 @@ function handleDownloadClick() {
   font-family: var(--serif);
   font-size: clamp(2.8rem, 5.4vw, 4.7rem);
   line-height: 1.06;
-  color: var(--white);
+  color: var(--ink);
   margin-bottom: 22px;
 }
 
 .hero-title em {
   font-style: italic;
-  color: var(--emerald);
+  color: var(--emerald-mid);
 }
 
 .hero-desc {
   font-size: 1.08rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.74);
+  color: var(--ink-muted);
   max-width: 500px;
   margin-bottom: 34px;
 }
@@ -200,7 +192,7 @@ function handleDownloadClick() {
   align-items: center;
   gap: 24px;
   padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid var(--border);
 }
 
 .hero-meta-item {
@@ -211,18 +203,18 @@ function handleDownloadClick() {
 .hero-meta-item strong {
   font-size: 1rem;
   font-weight: 700;
-  color: var(--white);
+  color: var(--ink);
 }
 
 .hero-meta-item span {
   font-size: 0.8rem;
-  color: rgba(255, 255, 255, 0.56);
+  color: var(--ink-muted);
 }
 
 .hero-meta-divider {
   width: 1px;
   height: 30px;
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--border);
 }
 
 .hero-visual {
@@ -249,8 +241,8 @@ function handleDownloadClick() {
   border-radius: 38px;
   background: linear-gradient(150deg, #9adfb8 0%, #3d6b50 24%, #101d15 54%, #5ca378 100%);
   box-shadow:
-    0 40px 80px -24px rgba(0, 0, 0, 0.65),
-    0 18px 36px -18px rgba(46, 204, 113, 0.25);
+    0 32px 64px -20px rgba(11, 36, 22, 0.28),
+    0 14px 32px -16px rgba(46, 204, 113, 0.2);
   animation: floatSlow 4.8s 3s ease-in-out infinite;
 }
 

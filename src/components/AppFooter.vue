@@ -29,7 +29,7 @@ import logoKunuz from '@/assets/images/logo-kunuz.png'
 
         <div class="footer-col">
           <h4>Aplikasi</h4>
-          <RouterLink :to="{ path: '/', hash: '#download' }">Download APK</RouterLink>
+          <RouterLink :to="{ path: '/', hash: '#download' }">Play Store Closed Test</RouterLink>
           <RouterLink to="/dukungan">Kontribusi GitHub</RouterLink>
           <RouterLink to="/dukungan">Donasi Pengembangan</RouterLink>
           <RouterLink to="/kebijakan-privasi">Kebijakan Privasi</RouterLink>

@@ -65,7 +65,7 @@ const pillars = [
           </p>
 
           <div class="about-actions">
-            <RouterLink :to="{ path: '/', hash: '#download' }" class="btn btn-primary">Download APK</RouterLink>
+            <RouterLink :to="{ path: '/', hash: '#download' }" class="btn btn-primary">Download on Play Store (Closed Test)</RouterLink>
             <RouterLink to="/dukungan" class="btn btn-outline">Dukung Pengembangan</RouterLink>
           </div>
         </div>

@@ -1,13 +1,13 @@
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useRoute } from 'vue-router'
+import { ref, onMounted, onUnmounted } from 'vue'
 import logoKunuz from '@/assets/images/logo-kunuz.png'
+import PlayStoreBadge from '@/components/PlayStoreBadge.vue'
 
-const route = useRoute()
 const isScrolled = ref(false)
 const mobileMenuOpen = ref(false)
-
-const isDarkHeroTop = computed(() => route.name === 'home' && !isScrolled.value)
+const closedTestWaUrl =
+  'https://wa.me/628883204563?text=' +
+  encodeURIComponent("Saya ingin ikut closed test play store Kunuzus Sa'adah, ini gmail saya ...")
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 40
@@ -28,7 +28,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="navbar" :class="{ 'navbar--dark': isDarkHeroTop, 'navbar--scrolled': isScrolled }">
+  <header class="navbar" :class="{ 'navbar--scrolled': isScrolled }">
     <div class="container navbar-inner">
       <RouterLink to="/" class="nav-brand" @click="closeMenu">
         <img :src="logoKunuz" alt="Logo Kunuz App" class="nav-logo" />
@@ -46,14 +46,7 @@ onUnmounted(() => {
       </nav>
 
       <div class="nav-actions">
-        <RouterLink :to="{ path: '/', hash: '#download' }" class="btn btn-primary nav-cta">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span>Download APK</span>
-        </RouterLink>
+        <PlayStoreBadge :href="closedTestWaUrl" compact class="nav-cta" />
 
         <button
           type="button"
@@ -82,9 +75,15 @@ onUnmounted(() => {
         <RouterLink to="/kebijakan-privasi" class="mobile-link" active-class="is-active" @click="closeMenu">
           Kebijakan Privasi
         </RouterLink>
-        <RouterLink :to="{ path: '/', hash: '#download' }" class="btn btn-primary mobile-cta" @click="closeMenu">
-          Download APK
-        </RouterLink>
+        <a
+          :href="closedTestWaUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary mobile-cta"
+          @click="closeMenu"
+        >
+          Download on Play Store (Closed Test)
+        </a>
       </div>
     </transition>
   </header>
@@ -98,7 +97,7 @@ onUnmounted(() => {
   right: 0;
   z-index: 100;
   height: var(--nav-height);
-  background: rgba(247, 251, 248, 0.88);
+  background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
   transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
