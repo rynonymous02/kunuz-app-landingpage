@@ -1,4 +1,5 @@
 <script setup>
+import IntroSplash from '@/components/IntroSplash.vue'
 import AppNavbar from '@/components/AppNavbar.vue'
 import AppFooter from '@/components/AppFooter.vue'
 import ToastNotification from '@/components/ToastNotification.vue'
@@ -6,6 +7,7 @@ import ToastNotification from '@/components/ToastNotification.vue'
 
 <template>
   <div class="app-shell">
+    <IntroSplash />
     <AppNavbar />
     <main class="app-main">
       <RouterView v-slot="{ Component }">

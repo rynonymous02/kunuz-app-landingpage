@@ -95,7 +95,8 @@ function onDownload() {
 .download-logo {
   width: 60px;
   height: 60px;
-  object-fit: contain;
+  border-radius: 16px;
+  object-fit: cover;
   flex-shrink: 0;
 }
 

@@ -1,6 +1,6 @@
 <script setup>
 import bg01 from '@/assets/images/bg01.png'
-import phoneKunuz from '@/assets/images/phone_kunuz.png'
+import phoneAwal from '@/assets/images/phone-awal.jpeg'
 import { useToast } from '@/composables/useToast'
 
 const { showToast } = useToast()
@@ -77,25 +77,15 @@ function handleDownloadClick() {
 
       <div class="hero-visual">
         <div class="hero-phone-glow" aria-hidden="true"></div>
-        <img
-          :src="phoneKunuz"
-          alt="Tampilan utama aplikasi Kunuz App pada ponsel"
-          class="hero-phone"
-        />
-
-        <div class="hero-float hero-float--top">
-          <span class="float-badge-icon float-badge-icon--amber">✦</span>
-          <div>
-            <div class="float-title">Wirid Rekomendasi</div>
-            <div class="float-sub">Menyesuaikan waktu otomatis</div>
-          </div>
-        </div>
-
-        <div class="hero-float hero-float--bottom">
-          <span class="float-badge-icon float-badge-icon--green">🕌</span>
-          <div>
-            <div class="float-title">Jadwal Sholat</div>
-            <div class="float-sub">Akurat berbasis GPS</div>
+        <div class="kunuz-phone">
+          <div class="kunuz-phone-bezel">
+            <div class="kunuz-phone-screen">
+              <img
+                :src="phoneAwal"
+                alt="Tampilan utama aplikasi Kunuz App pada ponsel"
+                class="kunuz-phone-img"
+              />
+            </div>
           </div>
         </div>
       </div>
@@ -240,7 +230,6 @@ function handleDownloadClick() {
   display: flex;
   justify-content: center;
   align-items: center;
-  animation: fadeUp 0.75s 0.12s ease both;
 }
 
 .hero-phone-glow {
@@ -252,70 +241,36 @@ function handleDownloadClick() {
   filter: blur(28px);
 }
 
-.hero-phone {
+.kunuz-phone {
   position: relative;
   z-index: 2;
+  width: 286px;
+  padding: 6px;
+  border-radius: 38px;
+  background: linear-gradient(150deg, #9adfb8 0%, #3d6b50 24%, #101d15 54%, #5ca378 100%);
+  box-shadow:
+    0 40px 80px -24px rgba(0, 0, 0, 0.65),
+    0 18px 36px -18px rgba(46, 204, 113, 0.25);
+  animation: floatSlow 4.8s 3s ease-in-out infinite;
+}
+
+.kunuz-phone-bezel {
+  padding: 5px;
+  border-radius: 33px;
+  background: #070b08;
+}
+
+.kunuz-phone-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #ffffff;
+}
+
+.kunuz-phone-img {
   width: 100%;
-  max-width: 390px;
   height: auto;
-  animation: floatSlow 4.8s ease-in-out infinite;
-  filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.45));
-}
-
-.hero-float {
-  position: absolute;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background: rgba(15, 36, 23, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(14px);
-  padding: 12px 16px;
-  border-radius: 16px;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
-}
-
-.hero-float--top {
-  top: 12%;
-  right: -8px;
-}
-
-.hero-float--bottom {
-  bottom: 14%;
-  left: -14px;
-}
-
-.float-badge-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
-
-.float-badge-icon--amber {
-  background: rgba(249, 168, 38, 0.2);
-  color: var(--amber);
-}
-
-.float-badge-icon--green {
-  background: rgba(46, 204, 113, 0.2);
-  color: var(--emerald);
-}
-
-.float-title {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--white);
-}
-
-.float-sub {
-  font-size: 0.74rem;
-  color: rgba(255, 255, 255, 0.62);
+  display: block;
 }
 
 @media (max-width: 960px) {
@@ -335,24 +290,12 @@ function handleDownloadClick() {
     justify-content: center;
   }
 
-  .hero-phone {
-    max-width: 320px;
-  }
-
-  .hero-float--top {
-    right: 4%;
-  }
-
-  .hero-float--bottom {
-    left: 4%;
+  .kunuz-phone {
+    width: 248px;
   }
 }
 
 @media (max-width: 540px) {
-  .hero-float {
-    display: none;
-  }
-
   .hero-meta {
     gap: 16px;
   }

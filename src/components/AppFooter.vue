@@ -77,7 +77,8 @@ import logoKunuz from '@/assets/images/logo-kunuz.png'
 .footer-logo {
   width: 42px;
   height: 42px;
-  object-fit: contain;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
 .footer-brand-name {

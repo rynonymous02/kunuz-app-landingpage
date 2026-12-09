@@ -132,7 +132,8 @@ onUnmounted(() => {
 .nav-logo {
   width: 42px;
   height: 42px;
-  object-fit: contain;
+  border-radius: 11px;
+  object-fit: cover;
   flex-shrink: 0;
 }
 
